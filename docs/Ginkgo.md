@@ -48,12 +48,26 @@ Ginkgo Markdown 要求文档内提供三种元数据：`title`、`author` 与 `d
 
 选择题支持单选题或多选题，通过 `[x]` 标定正确答案，而单选或多选由 Ginkgo 自动识别决定。
 
+```markdown
+## mcqs
+
+
+- A example question:          <!-- # 我是单选题题干 -->
+  - Option A                   <!--# 我是选项 A -->
+  - [x] Option B(Correct One)  <!--# 我是选项 B 且我是正确答案 -->
+
+- A example question:          <!--# 我是单选题题干 -->
+  - [x] Option A(Correct One)  <!--# 我是选项 A 且我是正确答案-->
+  - [x] Option B(Correct One)  <!--# 我是选项 B 且我是正确答案 -->
+  - Option C                   <!--# 我是选项 C -->
+```
+
 所有 mcqs 题目之间需要以 `\n---\n\n` 来分割，即：
 
 ```markdown
-
+<!-- 空行 -->
 ---
-
+<!-- 空行 -->
 ```
 
 ## flashcards
@@ -62,12 +76,19 @@ Ginkgo Markdown 要求文档内提供三种元数据：`title`、`author` 与 `d
 
 问答题中一级列表被认为是题干，二级列表被认为是答案。
 
+```markdown
+## flashcards
+
+- A question have a loooong text.  <!-- 我是题干 -->
+  - A loooong text as an answer.   <!-- 我是答案 -->
+```
+
 所有 flashcards 题目之间需要以 `\n---\n\n` 来分割，即：
 
 ```markdown
-
+<!-- 空行 -->
 ---
-
+<!-- 空行 -->
 ```
 
 ## More Syntax
