@@ -88,7 +88,7 @@
           1.5rem,
           calc(env(safe-area-inset-bottom, 0px) + 1.5rem)
         );
-        scrollbar-gutter: stable;
+        scrollbar-gutter: stable; /* Fix: fix the Issue #3*/
       }
       #root {
         min-height: 100%;
@@ -113,6 +113,7 @@
       .flip-card-inner {
         position: relative;
         display: grid;
+        grid-template-columns: minmax(0, 1fr); /* Fix: fix the overflow bug when filp card contain tables which have super big width*/
         width: 100%;
         min-height: inherit;
         text-align: left;
@@ -135,9 +136,10 @@
         grid-area: 1 / 1;
         width: 100%;
         min-height: inherit;
+        min-width: 0; /* Fix: fix the overflow bug when filp card contain tables which have super big width*/
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        transform: rotateX(0deg);
+        transform: rotateX(0deg); /*Fix: fix the Issue #1*/
         display: flex;
         flex-direction: column;
         align-items: stretch;
